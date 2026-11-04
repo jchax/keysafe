@@ -22,6 +22,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"slices"
 	"strings"
 
 	"github.com/jchax/keysafe/keyctl"
@@ -119,14 +120,7 @@ func multiNameCompletion(cnd *cobra.Command, args []string, toComplete string) (
 	}
 	var res []string
 	for _, name := range names {
-		var seen bool
-		for _, arg := range args {
-			if arg == name {
-				seen = true
-				break
-			}
-		}
-		if !seen {
+		if !slices.Contains(args, name) {
 			res = append(res, name)
 		}
 	}
