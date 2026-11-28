@@ -43,7 +43,6 @@ assumed to be well-formed JSON.`,
 		ValidArgsFunction:     singleNameCompletion,
 	}
 	doShell bool
-	key     string
 )
 
 func init() {
